@@ -192,7 +192,7 @@ struct ContentView: View {
         }
     }
     
-    func isUserWinned() -> Bool{
+    func isAttackerWinned(_ selected1:String,_ selected2:String) -> Bool{
         
         if(!turn){
             print("userGameOptionSelected - \(userGameOptionSelected)")
@@ -204,7 +204,7 @@ struct ContentView: View {
             print("userGameOptionSelected - \(userGameOptionSelected)")
         }
         
-        switch(userGameOptionSelected,computerGameOptionSelected){
+        switch(selected1,selected2){
         case (PlayersOptions.Paper.rawValue,PlayersOptions.Rock.rawValue):
             return true
         case (PlayersOptions.Scissors.rawValue,PlayersOptions.Paper.rawValue):
@@ -215,77 +215,13 @@ struct ContentView: View {
             return false
         }
     }
-    
-    func isComputerWinned() -> Bool{
-        
-        if(!turn){
-            print("userGameOptionSelected - \(userGameOptionSelected)")
-            print("userWinOrLoseOptionSelected - \(userWinLoseSelected)")
-            print("computerGameOptionSelected - \(computerGameOptionSelected)")
-        }else{
-            print("computerGameOptionSelected - \(computerGameOptionSelected)")
-            print("computerWinOrLoseOptionSelected - \(computerWinLoseOptionSelected)")
-            print("userGameOptionSelected - \(userGameOptionSelected)")
-        }
-        
-        switch(computerGameOptionSelected,userGameOptionSelected){
-        case (PlayersOptions.Paper.rawValue,PlayersOptions.Rock.rawValue):
-            return true
-        case (PlayersOptions.Scissors.rawValue,PlayersOptions.Paper.rawValue):
-            return true
-        case (PlayersOptions.Rock.rawValue,PlayersOptions.Scissors.rawValue):
-            return true
-        default:
-            return false
-        }
-    }
-    
-//    func whoMakesScore(){
-//        computerGameOptionSelected = gameOptions[computerOptionSelection]
-//        computerWinLoseOptionSelected = winLoseSelectionOption[computerWinLoseSelection]
-//        if(userGameOptionSelected != computerGameOptionSelected){
-//            if(turn){
-//                let isComputerWinnedThisMatch = !isUserWinned()
-//                
-//                if (computerWinLoseOptionSelected == "Win"){
-//                    if(isComputerWinnedThisMatch){
-//                        computerScore+=10
-//                    }else{
-//                        userScore+=10
-//                    }
-//                }else{
-//                    if(!isComputerWinnedThisMatch){
-//                        computerScore+=10
-//                    }else{
-//                        userScore+=10
-//                    }
-//                }
-//            }else{
-//                let isUserWinnedThisMatch = isUserWinned()
-//                
-//                if (userWinLoseSelected == "Win"){
-//                    if(isUserWinnedThisMatch){
-//                        userScore+=10
-//                    }else{
-//                        computerScore+=10
-//                    }
-//                }else{
-//                    if(!isUserWinnedThisMatch){
-//                        userScore+=10
-//                    }else{
-//                        computerScore+=10
-//                    }
-//                }
-//            }
-//        }
-//    }
     
     func whoMakesScore(){
         computerGameOptionSelected = gameOptions[computerOptionSelection]
         computerWinLoseOptionSelected = winLoseSelectionOption[computerWinLoseSelection]
         if(userGameOptionSelected != computerGameOptionSelected){
             if(turn){
-                let isComputerWinnedThisMatch = isComputerWinned()
+                let isComputerWinnedThisMatch = isAttackerWinned(computerGameOptionSelected,userGameOptionSelected)
                 
                 if(isComputerWinnedThisMatch && computerWinLoseOptionSelected == "Win"){
                     print("Computer win's \(gamesPlayedCount)")
@@ -300,7 +236,7 @@ struct ContentView: View {
                     userScore+=10
                 }
             }else{
-                let isUserWinnedThisMatch = isUserWinned()
+                let isUserWinnedThisMatch = isAttackerWinned(userGameOptionSelected, computerGameOptionSelected)
                 
                 if(isUserWinnedThisMatch && userWinLoseSelected == "Win"){
                     print("User win's \(gamesPlayedCount)")
@@ -319,7 +255,6 @@ struct ContentView: View {
             print("userWinOrLoseOptionSelected - \(userWinLoseSelected)")
             print("computerGameOptionSelected - \(computerGameOptionSelected)")
             print("This is a tie match \(gamesPlayedCount)")
-            showAskToOpt.toggle()
         }
     }
 }
